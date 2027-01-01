@@ -1,0 +1,13 @@
+services:
+  - type: web
+    runtime: static
+    name: puliyampatti-stantonys
+    buildCommand: sh build.sh
+    staticPublishPath: dist
+    headers:
+      - path: /live-link.txt
+        name: Cache-Control
+        value: no-store
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff

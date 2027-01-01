@@ -1,0 +1,163 @@
+@font-face{font-family:Title;src:url(fonts/title.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Strong;src:url(fonts/strong.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Text;src:url(fonts/text.woff2) format("woff2");font-display:swap}
+
+/* Colours come from the printed invitation: sky, navy, red, gold. */
+:root{
+  --sky:#afd1fd;--navy:#00005e;--ink:#1b1b4b;--red:#c4000a;--gold:#d9a520;
+  --paper:#f5f9ff;--line:#c9d8ee;--gap:20px;
+  /* The pointed window of the church front */
+  --arch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130' preserveAspectRatio='none'%3E%3Cpath d='M2 128V56C2 32 26 16 50 2c24 14 48 30 48 54v72z' fill='%2300005e' stroke='%23d9a520' stroke-width='3' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 Text,"Noto Sans Tamil",sans-serif}
+img{display:block;width:100%;height:auto}
+p,h1,h2,h3,ul,article{margin:0;padding:0}
+ul{list-style:none}
+b,h3{font-family:Strong,"Noto Sans Tamil",sans-serif;font-weight:400}
+h1,h2{font-family:Title,"Noto Serif Tamil",serif;font-weight:400}
+small{font-size:14px;line-height:1.5}
+[hidden]{display:none!important}
+a:focus-visible{outline:4px solid #ffb800;outline-offset:3px}
+
+/* Sky: the feast is written above the church */
+.sky{container-type:inline-size;display:flex;flex-direction:column;overflow:hidden;background:var(--sky);color:var(--navy);text-align:center}
+.names{position:relative;padding:max(18px,env(safe-area-inset-top)) 12px 0}
+.church{font:clamp(17px,5.4cqw,32px)/1.45 Title,serif}
+.town{font-family:Strong,sans-serif;font-size:clamp(11px,3.55cqw,23px);line-height:1.5}
+h1{margin-top:8px;font-size:clamp(28px,9.7cqw,76px);line-height:1.3;color:var(--red)}
+.date{font-family:Strong,sans-serif;font-size:clamp(13px,4.35cqw,27px);line-height:1.5}
+.sky img{margin-top:-2cqw}
+
+main{max-width:560px;margin:0 auto}
+section,.links{margin:0 var(--gap)}
+
+/* Countdown: four church windows */
+.count{padding-top:16px;text-align:center}
+.status{font:20px/1.5 Strong,sans-serif;color:var(--navy)}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}
+.timer span{padding:34% 0 8px;background:var(--arch) center/100% 100% no-repeat;color:#fff}
+.timer b{display:block;font-size:clamp(28px,9vw,42px);line-height:1.15;font-variant-numeric:tabular-nums}
+.timer small{display:block;font-size:clamp(12px,3.5vw,15px)}
+
+/* Three things people come for */
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.link{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px;border:2px solid var(--navy);border-radius:12px;background:#fff;color:var(--navy);text-decoration:none;touch-action:manipulation}
+.link svg{flex:none;width:28px;height:28px}
+.link b,.link small{display:block}
+.link b{font-size:18px;line-height:1.4}
+.links .link:not(.live,.slim){flex-direction:column;justify-content:center;gap:4px;padding-inline:4px;text-align:center}
+.links .link:not(.live,.slim) b{font-size:clamp(15px,4.2vw,18px)}
+.live{grid-column:1/-1;justify-content:center}
+.live b{font-size:21px}
+.live:not([href]){border:2px dashed var(--line);background:none}
+.live.on{min-height:76px;border-color:var(--red);background:var(--red);color:#fff}
+.way{background:var(--navy);color:#fff}
+a.link[href]:hover{box-shadow:0 0 0 3px var(--gold)}
+a.link[href]:active{transform:translateY(1px)}
+
+/* The three feasts */
+.feasts{margin-top:44px}
+.feasts h2{font-size:clamp(23px,6.4vw,30px);line-height:1.4;color:var(--red)}
+.feasts li{padding:14px 0 14px 46px;border-bottom:1px solid var(--line);background:var(--arch) 2px 18px/26px 36px no-repeat}
+.feasts li b{display:block;font-size:20px;line-height:1.45;color:var(--navy)}
+
+.feasts li:last-child{border:0}
+
+/* Two days */
+.days{display:grid;gap:22px;margin-top:36px}
+.days article{display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:start}
+.day{overflow:hidden;border-radius:10px;background:var(--navy);color:#fff;text-align:center}
+.day b,.day small{display:block}
+.day b{font-size:40px;line-height:1.2;background:var(--red)}
+.day small{padding:3px 0}
+.days h3{font-size:21px;line-height:1.4;color:var(--navy)}
+.time{font-family:Strong,sans-serif;font-size:19px;color:var(--red)}
+
+.welcome{margin-top:40px}
+.from{margin-top:16px}
+.from b{display:block;font-size:19px;color:var(--navy)}
+.slim{justify-content:center;padding-inline:8px}
+.more{margin:10px 0 20px}
+.more summary{justify-content:center;margin:0 var(--gap);list-style:none;cursor:pointer}
+.more summary::-webkit-details-marker{display:none}
+.more[open] summary svg{transform:rotate(180deg)}
+.more[open]{margin-bottom:28px}
+
+footer{margin-top:44px;background:#1a0d08}
+footer p{position:relative;margin-top:-70px;padding:64px 20px max(28px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#1a0d08 64px);color:#ffefc2;font:clamp(18px,5.2vw,25px)/1.5 Title,serif;text-align:center;text-wrap:balance}
+
+/* Thank-you message on opening */
+html:has(dialog[open]){overflow:hidden}
+.thanks{width:min(440px,100% - 32px);max-width:none;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;padding:24px 22px 22px;border:3px solid var(--gold);border-radius:18px;background:#fff;color:var(--ink);text-align:center}
+.thanks:focus{outline:0}
+.thanks::backdrop{background:rgba(0,0,50,.72)}
+.thanks img{width:96px;margin:0 auto 14px;border:3px solid var(--gold);border-radius:50%}
+.thanks p{font-size:18px}
+.thanks strong{display:block;margin:6px 0 2px;color:var(--red);font:700 clamp(36px,12.6vw,60px)/1.3 Title,serif;-webkit-text-stroke:1px currentColor}
+.thanks .bless{margin-top:8px;color:var(--navy);font-family:Strong,sans-serif}
+.thanks button{font:inherit;cursor:pointer}
+.thanks button:focus-visible{outline:4px solid #ffb800;outline-offset:2px}
+.thanks .link{width:100%;min-height:54px;margin-top:18px}
+/* Blocked for 2 seconds: the button fills up, then works (HOLD in app.js) */
+.thanks button:disabled{cursor:default}
+.thanks .x:disabled{opacity:.2}
+.thanks .get:disabled{border-color:#9aa3bd;background:linear-gradient(var(--navy),var(--navy)) 0/0 100% no-repeat #9aa3bd;animation:fill 2s linear forwards}
+@keyframes fill{to{background-size:100% 100%}}
+.x{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:none;color:var(--navy)}
+.x svg{width:26px;height:26px}
+
+@media (max-width:360px),(max-height:620px){
+  .thanks{padding:16px 16px 14px}
+  .thanks img{width:60px;margin-bottom:8px}
+  .thanks p{font-size:16px;line-height:1.55}
+  .thanks .link{margin-top:12px}
+}
+
+/* Invitation page */
+.invite main{max-width:1080px;padding:20px var(--gap) 40px}
+.invite h1{margin:20px 0 16px;color:var(--red);font-size:clamp(30px,8vw,46px);line-height:1.3}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--navy);font-family:Strong,sans-serif}
+.back svg{width:22px;height:22px}
+.sheets{display:grid;gap:20px;margin-top:20px}
+.sheet img{border-radius:6px;box-shadow:0 2px 14px rgba(0,0,60,.2)}
+.get{justify-content:center;background:var(--navy);color:#fff}
+
+@media (min-width:700px){
+  .sheets{grid-template-columns:1fr 1fr;align-items:start}
+  .get{width:max-content;padding-inline:28px}
+}
+
+/* Phones: everything important on about one screen */
+@media (max-width:899px){
+  .names{padding-top:max(10px,env(safe-area-inset-top))}
+  .home h1{margin-top:0}
+  .sky img{aspect-ratio:1254/732;object-fit:cover;object-position:50% 0}  /* cross down to the porch roof */
+  .count{padding-top:14px}
+  .timer{margin-top:0}
+  .timer span{padding:26% 0 5px}
+  .links{gap:8px;margin-top:10px}
+  .home .link{min-height:48px;padding-block:6px}
+  .home .live,.home .live.on{min-height:58px}
+  .links .link:not(.live,.slim){gap:0}
+  .home .link svg{width:24px;height:24px}
+  .more{margin:8px 0 14px}
+  .feasts{margin-top:22px}
+  .feasts li{padding-block:9px;background-position:2px 12px}
+  .days{gap:14px;margin-top:20px}
+  .welcome{margin-top:22px}
+  .home footer{display:none}
+}
+
+/* Wide screens: the church stays on the left, the details scroll on the right */
+@media (min-width:900px){
+  .home{display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,1fr)}
+  .home .sky{position:sticky;top:0;height:100vh;justify-content:space-between}
+  .home .names{padding-top:min(2.5vh,24px)}
+  .home .sky img{flex:0 1 auto;min-height:0;width:100%;margin:0;object-fit:cover;object-position:50% 0}
+  .home main{width:100%;--gap:36px}
+  .timer b{font-size:42px}
+  .more summary{display:none}
+  .count{padding-top:min(7vh,56px)}
+}
