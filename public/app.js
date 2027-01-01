@@ -66,21 +66,9 @@ if (thanks.showModal && !/\/invitation(\.html)?$/.test(document.referrer)) {
   thanks.showModal();
   setTimeout(hold, HOLD, false);
 }
-// The first tap on the big close button also opens the calendar's own "save event" screen:
-// in place on a phone, in a new tab on a computer. Browsers allow that only after a tap,
-// never by itself on opening. The X just closes.
-function offerCalendar() {
-  if (Date.now() + skew > START) return;
-  try {
-    if (localStorage.getItem('calendar')) return; // once per device
-    localStorage.setItem('calendar', '1');
-  } catch { /* private mode: offer it anyway */ }
-  if (PHONE) location.href = calendar; else window.open(calendar, '_blank', 'noopener');
-}
 thanks.addEventListener('click', e => {
   if (held) return;
   if (e.target === thanks || e.target.closest('button')) thanks.close(); // a tap outside closes it too
-  if (e.target.closest('.get')) offerCalendar();
 });
 thanks.addEventListener('cancel', e => held && e.preventDefault());
 thanks.addEventListener('close', () => held && thanks.showModal()); // some browsers let Escape or Back through
